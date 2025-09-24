@@ -44,6 +44,7 @@ kotlin {
             implementation(libs.navigaion.compose)
             implementation(libs.androidx.paging.compose)
             implementation(libs.androidx.paging.common)
+            implementation(libs.napier)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

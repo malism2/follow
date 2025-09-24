@@ -17,6 +17,7 @@ This is a Kotlin Multiplatform project targeting Android, iOS, Web, Desktop (JVM
 * [/shared](./shared/src) is for the code that will be shared between all targets in the project.
   The most important subfolder is [commonMain](./shared/src/commonMain/kotlin). If preferred, you
   can add code to the platform-specific folders here too.
+* [/widget](/widget/src) is for the ui that will be shared between all targets in the project
 
 ### Build and Run Android Application
 
