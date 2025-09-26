@@ -3,6 +3,8 @@ package com.malism.widget.mvi
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.malism.widget.utils.Logger
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.onFailure
 import kotlinx.coroutines.channels.onSuccess
@@ -19,6 +21,9 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.scan
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.take
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 interface ViewState
 
@@ -33,7 +38,7 @@ abstract class BaseViewModel<S: ViewState>: ViewModel() {
     init {
         val initialValue = initial()
         viewState = toState(processIntent(merge(
-            intentFlow.filterIsInstance<InitIntent>().distinctUntilChanged(),
+            intentFlow.filterIsInstance<InitIntent>().take(1),
             intentFlow.filterNot { it is InitIntent }
         )).onEach {
             Logger.d("stateChange: ${it}")
@@ -43,6 +48,9 @@ abstract class BaseViewModel<S: ViewState>: ViewModel() {
                 Logger.d("reduce: ${this}")
             }
         }, initialValue)
+        viewModelScope.launch {
+            sendIntent(InitIntent())
+        }
     }
 
     abstract fun initial(): S
@@ -51,7 +59,7 @@ abstract class BaseViewModel<S: ViewState>: ViewModel() {
         eventChannel.close()
     }
 
-    suspend fun sendIntent(intent: Intent) {
+    suspend fun sendIntent(intent: Intent) = withContext(Dispatchers.IO) {
         intentMutableFlow.emit(intent)
     }
 

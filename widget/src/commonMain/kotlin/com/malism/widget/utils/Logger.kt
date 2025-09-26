@@ -1,14 +1,17 @@
 package com.malism.widget.utils
 
-import io.github.aakira.napier.Napier
 
 object Logger {
     private const val TAG = "follow"
     private var isDebug = true
 
+    fun initial(isDebug: Boolean) {
+        this.isDebug = isDebug
+    }
+
     fun d(tag: String, msg: String, e: Throwable? = null) {
         if (isDebug) {
-            Napier.d(tag = tag, message = msg, throwable = e)
+            logd(tag, msg, e)
         }
     }
 
@@ -17,10 +20,13 @@ object Logger {
     }
 
     fun e(tag: String, msg: String, e: Throwable? = null) {
-        Napier.e(tag = tag, message = msg, throwable = e)
+        loge(tag, msg, e)
     }
 
     fun e(msg: String, e: Throwable? = null) {
         e(TAG, msg, e)
     }
 }
+
+expect fun logd(tag: String, msg: String, e: Throwable? = null)
+expect fun loge(tag: String, msg: String, e: Throwable? = null)

@@ -1,0 +1,11 @@
+<resources>
+    <string name="sh_home">Home</string>
+    <string name="sh_subscription">Follow</string>
+    <string name="sh_found">Found</string>
+    <string name="sh_me">Me</string>
+
+    <string name="sh_sign_in">Sign In</string>
+    <string name="sh_sign_up">Sign Up</string>
+    <string name="sh_email_hint">please input email</string>
+    <string name="sh_password_hint">please input password</string>
+</resources>

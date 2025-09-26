@@ -8,6 +8,7 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.composeHotReload)
+    alias(libs.plugins.kotlinx.serialization)
 }
 
 kotlin {
@@ -41,16 +42,24 @@ kotlin {
             implementation(compose.components.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
+            implementation(libs.material.icons)
             implementation(libs.navigaion.compose)
             implementation(libs.androidx.paging.compose)
             implementation(libs.androidx.paging.common)
-            implementation(libs.napier)
+            implementation(libs.androidx.datastore)
+            implementation(libs.androidx.datastore.preferences)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
         }
     }
 
+}
+
+compose.resources {
+    publicResClass = true
+    packageOfResClass = "com.malism.widget.resources"
+    generateResClass = auto
 }
 
 android {
