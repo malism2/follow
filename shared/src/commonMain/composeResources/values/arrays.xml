@@ -1,0 +1,22 @@
+<resources>
+    <string-array name="categories">
+        <item>popular</item>
+        <item>social-media</item>
+        <item>new-media</item>
+        <item>traditional-media</item>
+        <item>bbs</item>
+        <item>blog</item>
+        <item>programming</item>
+        <item>design</item>
+        <item>live</item>
+        <item>multimedia</item>
+        <item>picture</item>
+        <item>anime</item>
+        <item>software</item>
+        <item>shopping</item>
+        <item>game</item>
+        <item>reading</item>
+        <item>journal</item>
+        <item>finance</item>
+    </string-array>
+</resources>

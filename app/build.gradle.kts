@@ -74,6 +74,7 @@ kotlin {
             implementation(libs.koin.compose)
             implementation(libs.koin.compose.viewmodel)
             implementation(libs.koin.compose.viewmodel.navigation)
+            implementation(libs.htmlconverter)
 
             implementation(libs.androidx.datastore)
             implementation(libs.androidx.datastore.preferences)

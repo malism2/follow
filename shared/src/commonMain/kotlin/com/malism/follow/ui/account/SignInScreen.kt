@@ -15,7 +15,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -30,7 +29,6 @@ import com.malism.follow.shared.resources.sh_password_hint
 import com.malism.follow.shared.resources.sh_sign_in
 import com.malism.follow.ui.LocalNavController
 import com.malism.widget.ui.Loading
-import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -38,7 +36,6 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun SignInScreen(nav: NavHostController = LocalNavController.current) {
     val vm: AccountViewModel = koinViewModel()
-    val scop = rememberCoroutineScope()
     var email by rememberSaveable { mutableStateOf("") }
     var pass by rememberSaveable { mutableStateOf("")}
     val state = vm.viewState.collectAsStateWithLifecycle()
@@ -81,9 +78,7 @@ fun SignInScreen(nav: NavHostController = LocalNavController.current) {
             Button(
                 modifier = Modifier.fillMaxWidth().padding(top = 24.dp).height(44.dp),
                 onClick = {
-                    scop.launch {
-                        vm.sendIntent(CaptchaIntent(0))
-                    }
+                    vm.sendIntent(CaptchaIntent(0))
                 }
             ) {
                 Text(text = stringResource(Res.string.sh_sign_in))
@@ -93,28 +88,20 @@ fun SignInScreen(nav: NavHostController = LocalNavController.current) {
             HCaptchaScreen { r, t ->
                 when (r) {
                     0 -> {
-                        scop.launch {
-                            vm.sendIntent(LoginIntent(t, email, pass))
-                        }
+                        vm.sendIntent(LoginIntent(t, email, pass))
                     }
                     1 -> { // fail
-                        scop.launch {
-                            vm.sendIntent(CaptchaIntent(1))
-                        }
+                        vm.sendIntent(CaptchaIntent(1))
                     }
                     2 -> {
-                        scop.launch {
-                            vm.sendIntent(CaptchaIntent(2))
-                        }
+                        vm.sendIntent(CaptchaIntent(2))
                     }
                 }
             }
         }
-        if (state.value.isLoading) {
-            Loading {
-                if (!state.value.isCaptcha) {
-                    nav.popBackStack()
-                }
+        Loading(state.value.isLoading) {
+            if (!state.value.isCaptcha) {
+                nav.popBackStack()
             }
         }
     }

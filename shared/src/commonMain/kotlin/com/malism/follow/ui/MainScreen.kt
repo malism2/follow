@@ -3,16 +3,10 @@ package com.malism.follow.ui
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FindInPage
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.ImageSearch
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Router
-import androidx.compose.material.icons.filled.ScreenSearchDesktop
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -23,11 +17,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.navigation.NavHostController
 import com.malism.follow.shared.resources.Res
-import org.jetbrains.compose.resources.StringResource
 import com.malism.follow.shared.resources.sh_found
 import com.malism.follow.shared.resources.sh_home
 import com.malism.follow.shared.resources.sh_me
 import com.malism.follow.shared.resources.sh_subscription
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 val LocalNavController = staticCompositionLocalOf<NavHostController> {
@@ -59,7 +53,19 @@ fun BottomBar(currentRoute: String, nav: NavHostController = LocalNavController.
                     icon = { Icon(tab.icon, contentDescription = null) },
                     label = { Text(stringResource(tab.label)) },
                     selected = currentRoute == tab.route,
-                    onClick = { nav.navigate(tab.route) }
+                    onClick = {
+                        if (tab.route == Router.HOME) {
+                            nav.popBackStack(route = tab.route, inclusive = false, saveState = true)
+                        } else {
+                            nav.navigate(tab.route) {
+                                launchSingleTop = true
+                                restoreState = true
+                                popUpTo(Router.HOME) {
+                                    saveState = true
+                                }
+                            }
+                        }
+                    }
                 )
             }
         }

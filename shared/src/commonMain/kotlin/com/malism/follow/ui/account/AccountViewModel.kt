@@ -16,9 +16,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onStart
 
-class AccountViewModel: BaseViewModel<LoginState>() {
-
-    override fun initial() = LoginState()
+class AccountViewModel: BaseViewModel<LoginState>(LoginState()) {
 
     @OptIn(ExperimentalCoroutinesApi::class)
     override fun processIntent(intent: Flow<Intent>): Flow<StateChange> {
@@ -27,7 +25,7 @@ class AccountViewModel: BaseViewModel<LoginState>() {
                 UserRepository.signIn(i.token, i.email, i.pass).map {
                     LoginChangeState() as StateChange
                 }.onStart { emit(LoadingState())}
-                    .catch { emit(FailState(it.message))}
+                    .catch { emit(FailState(it))}
             },
             intent.filterIsInstance<CaptchaIntent>().flatMapConcat {
                 flow { emit(CaptchaStateChange(it.code))}

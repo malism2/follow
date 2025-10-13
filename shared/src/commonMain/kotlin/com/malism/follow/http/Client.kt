@@ -7,7 +7,6 @@ import io.ktor.client.plugins.cookies.HttpCookies
 import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
-import io.ktor.client.request.cookie
 import io.ktor.client.request.delete
 import io.ktor.client.request.get
 import io.ktor.client.request.headers
@@ -39,7 +38,9 @@ object Client {
                 }
             }
         }
-        install(HttpCookies)
+        install(HttpCookies) {
+            storage = CookiesStore()
+        }
         install(ContentNegotiation) {
             json(Json {
                 prettyPrint = true
@@ -50,7 +51,6 @@ object Client {
     }
 
     suspend fun get(path: String, block: (ParametersBuilder) -> Unit): HttpResponse {
-//        if (auth) Auth.instance.sync()
         return client.get {
             url {
                 protocol = URLProtocol.HTTPS
@@ -60,13 +60,6 @@ object Client {
             }
             headers {
                 userAgent(UA)
-//                if (auth) {
-//                    cookie(name = Auth.COOKIE, value = Auth.instance.token,
-//                        domain = HOST,
-//                        maxAge = Auth.instance.maxAge, path = "/", secure = true, httpOnly = true)
-////                    append("x-session-id", Auth.instance.sessionId)
-////                    append("x-client-id", Auth.instance.clientId)
-//                }
             }
             contentType(ContentType.Application.Json)
         }
@@ -74,7 +67,6 @@ object Client {
 
     suspend fun post(path: String, body: Any? = null,
                      bodyType: TypeInfo? = null, block: HeadersBuilder.() -> Unit): HttpResponse {
-//        if (auth) Auth.instance.sync()
         return client.post {
             url {
                 protocol = URLProtocol.HTTPS
@@ -84,13 +76,6 @@ object Client {
             headers {
                 block(this)
                 userAgent(UA)
-//                if (auth) {
-//                    cookie(name = Auth.COOKIE, value = Auth.instance.token,
-//                        domain = HOST,
-//                        maxAge = Auth.instance.maxAge, path = "/", secure = true, httpOnly = true)
-////                    append("x-session-id", Auth.instance.sessionId)
-////                    append("x-client-id", Auth.instance.clientId)
-//                }
             }
             contentType(ContentType.Application.Json)
             if (body != null && bodyType != null){
@@ -114,5 +99,19 @@ object Client {
                 setBody(body, bodyType)
             }
         }
+    }
+
+    fun favicon(siteUrl: String?): String {
+        if (siteUrl.isNullOrEmpty()) return ""
+        val d = siteUrl.substringAfter("//")
+            .substringAfter("www.")
+            .substringBefore("/")
+//        return "https://www.google.com/s2/favicons?sz=64&domain=$d"
+        return "https://favicon.im/$d"
+    }
+
+    fun discoverIcon(url: String?): String {
+        if (url.isNullOrEmpty()) return ""
+        return "https://unavatar.webp.se/${url}?fallback=false"
     }
 }

@@ -3,7 +3,7 @@ package com.malism.widget.mvi
 interface Intent
 
 class InitIntent: Intent
-class RefreshIntent: Intent
+class RefreshIntent(): Intent
 class ReadIntent<T>(val data: T): Intent
 class FavoriteIntent<T>(val data: T): Intent
 class BrowseIntent<T>(val data: T): Intent

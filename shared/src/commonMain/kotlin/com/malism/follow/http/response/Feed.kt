@@ -1,5 +1,6 @@
 package com.malism.follow.http.response
 
+import com.malism.follow.http.Client
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -8,17 +9,18 @@ class Feed(
     val id: String,
     val title: String,
     val description: String?,
-    val siteUrl: String?,
-    val url: String?,
-    val image: String?,
-    val ownerUserId: String?,
-)
+    val siteUrl: String? = null,
+    val url: String? = null,
+    val image: String? = null,
+    val ownerUserId: String? = null,
+) {
+    val icon get() = image ?: Client.favicon(siteUrl)
+}
 
 @Serializable
 class Analytics(
-    val updatesPerWeek: Int?,
-    val subscriptionCount: Int?,
-    val independentSubscriptionCount: Int?,
+    val subscriptionCount: Int? = null,
+    val topFeeds: List<Feed>? = null,
 )
 
 @Serializable
@@ -36,4 +38,9 @@ class FeedDetail(
     val feeds: Feed,
     val entries: List<Entries>?,
     val analytics: Analytics?,
+)
+
+@Serializable
+class Readability(
+    val content: String,
 )

@@ -6,25 +6,26 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideIn
 import androidx.compose.animation.slideOut
-import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.IntOffset
-import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.navArgument
 import androidx.navigation.toRoute
-import com.malism.follow.ui.BottomBar
 import com.malism.follow.ui.LocalNavController
 import com.malism.follow.ui.Router
 import com.malism.follow.ui.account.SignInScreen
 import com.malism.follow.ui.account.SignUpScreen
 import com.malism.follow.ui.feed.FeedDetailScreen
 import com.malism.follow.ui.feed.FeedListScreen
+import com.malism.follow.ui.found.CategoryScreen
+import com.malism.follow.ui.found.DiscoverScreen
 import com.malism.follow.ui.found.FoundScreen
 import com.malism.follow.ui.home.HomeScreen
+import com.malism.follow.ui.me.FavoriteScreen
 import com.malism.follow.ui.me.MeScreen
-import com.malism.follow.ui.subscription.SubscriptionScreen
+import com.malism.follow.ui.settings.AboutScreen
+import com.malism.follow.ui.settings.SettingsScreen
+import com.malism.follow.ui.feed.SubscriptionScreen
 
 val mainScreens = listOf(
     Router.SPLASH,
@@ -44,6 +45,7 @@ fun AppNavigation() {
     NavHost(
         navController = LocalNavController.current,
         startDestination = Router.HOME,
+        route = Router.GRAPH,
         enterTransition = {
             if (bothInMainScreen(initialState.destination.route, targetState.destination.route)
             ) {
@@ -90,6 +92,12 @@ fun AppNavigation() {
         composable(Router.ME) {
             MeScreen()
         }
+        composable(Router.CATEGORY) {
+            CategoryScreen()
+        }
+        composable<Router.Discover> {
+            DiscoverScreen(it.toRoute())
+        }
         composable<Router.FeedList> {
             FeedListScreen(it.toRoute())
         }
@@ -101,6 +109,15 @@ fun AppNavigation() {
         }
         composable(Router.SIGN_UP) {
             SignUpScreen()
+        }
+        composable(Router.FAVORITE) {
+            FavoriteScreen()
+        }
+        composable(Router.ME_ABOUT) {
+            AboutScreen()
+        }
+        composable(Router.ME_SETTINGS) {
+            SettingsScreen()
         }
     }
 }

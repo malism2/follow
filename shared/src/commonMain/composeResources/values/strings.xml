@@ -8,4 +8,14 @@
     <string name="sh_sign_up">Sign Up</string>
     <string name="sh_email_hint">please input email</string>
     <string name="sh_password_hint">please input password</string>
+
+    <string name="sh_category">Category</string>
+    <string name="sh_follow">Follow</string>
+    <string name="sh_unfollow">Unfollow</string>
+    <string name="feed_detail_summary">AI Summary</string>
+    <string name="sh_empty">No Data</string>
+
+    <string name="sh_favorite">Favorite</string>
+    <string name="sh_me_settings">Settings</string>
+    <string name="sh_me_about">About US</string>
 </resources>
