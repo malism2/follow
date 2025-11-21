@@ -9,7 +9,14 @@ class Attachment(
     val mime_type: String,
     val size_in_bytes: Long? = null,
     val duration_in_seconds: Long? = null,
-)
+) {
+
+    fun getType() = when {
+        mime_type.startsWith("video", true) -> 3
+        mime_type.startsWith("audio", true) -> 2
+        else -> 0
+    }
+}
 
 @Serializable
 class Media(

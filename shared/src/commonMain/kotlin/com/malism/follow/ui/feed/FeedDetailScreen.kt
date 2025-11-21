@@ -12,6 +12,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ReadMore
 import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -25,6 +26,12 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import be.digitalia.compose.htmlconverter.htmlToAnnotatedString
+import chaintech.videoplayer.host.MediaPlayerHost
+import chaintech.videoplayer.model.AudioFile
+import chaintech.videoplayer.model.AudioPlayerConfig
+import chaintech.videoplayer.ui.audio.AudioPlayerComposable
+import chaintech.videoplayer.ui.video.VideoPlayerComposable
+import com.malism.follow.http.response.Attachment
 import com.malism.follow.shared.resources.Res
 import com.malism.follow.shared.resources.feed_detail_summary
 import com.malism.follow.ui.LocalNavController
@@ -59,7 +66,7 @@ fun FeedDetailScreen(feedDetail: Router.FeedDetail) {
             }
         }
     ) {
-        Loading(state.value.isLoading) {  }
+        Loading(state.value.isLoading)
         Column(
             modifier = Modifier.padding(it).fillMaxWidth()
                 .verticalScroll(rememberScrollState())
@@ -86,35 +93,75 @@ fun FeedDetailScreen(feedDetail: Router.FeedDetail) {
                     )
                 }
             }
+            Media(state.value.mineType, state.value.data?.entries?.attachments)
+            Summary(state.value.summary)
+            ReadText(state.value.readText)
+        }
+    }
+}
 
-            if (state.value.summary != null) {
-                Column(
-                    modifier = Modifier
-                        .padding(top = 16.dp)
-                        .background(
-                            color = MaterialTheme.colorScheme.surfaceContainer,
-                            shape = RoundedCornerShape(16.dp)
-                        )
-                        .padding(16.dp)
-                ) {
-                    Text(
-                        text = stringResource(Res.string.feed_detail_summary),
-                        style = MaterialTheme.typography.titleSmall
-                    )
-                    Text(
-                        text = state.value.summary ?: "",
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                }
-            }
-            state.value.readText?.apply {
-                val text = remember(this) { htmlToAnnotatedString(this) }
-                Text(
-                    modifier = Modifier.padding(vertical = 16.dp),
-                    text = text,
-                    style = MaterialTheme.typography.bodyMedium
+@Composable
+private fun Summary(summary: String?) {
+    if (summary.isNullOrEmpty()) return
+    Column(
+        modifier = Modifier
+            .padding(top = 16.dp)
+            .background(
+                color = MaterialTheme.colorScheme.surfaceContainer,
+                shape = RoundedCornerShape(16.dp)
+            )
+            .padding(16.dp)
+    ) {
+        Text(
+            text = stringResource(Res.string.feed_detail_summary),
+            style = MaterialTheme.typography.titleSmall
+        )
+        Text(
+            text = summary,
+            style = MaterialTheme.typography.bodyMedium
+        )
+    }
+}
+
+@Composable
+private fun ReadText(readText: String?) {
+    if (readText.isNullOrEmpty()) return
+    val text = remember(readText) { htmlToAnnotatedString(readText) }
+    Text(
+        modifier = Modifier.padding(vertical = 16.dp),
+        text = text,
+        style = MaterialTheme.typography.bodyMedium
+    )
+}
+
+@Composable
+private fun Media(type: Int?, att: List<Attachment>?) {
+    if (att.isNullOrEmpty() || type == null) return
+    val audios = remember { att.map { AudioFile(it.url, "") } }
+    val playerHost = remember { MediaPlayerHost(mediaUrl = att.firstOrNull()?.url ?: "", isPaused = true, isLooping = false) }
+    Card(
+        modifier = Modifier.fillMaxWidth().padding(top = 16.dp)
+    ) {
+        if (type == 3) {
+            VideoPlayerComposable(
+                modifier = Modifier.fillMaxWidth(),
+                playerHost = playerHost
+            )
+        } else if (type == 2) {
+            AudioPlayerComposable(
+                modifier = Modifier.fillMaxWidth(),
+                audios = audios,
+                playerHost = playerHost,
+                audioPlayerConfig = AudioPlayerConfig(
+                    backgroundColor = MaterialTheme.colorScheme.surfaceContainer,
+                    fontColor = MaterialTheme.colorScheme.onSurface,
+                    iconsTintColor = MaterialTheme.colorScheme.onSurface,
+//                seekBarThumbColor = MaterialTheme.colorScheme.primary,
+//                seekBarActiveTrackColor = MaterialTheme.colorScheme.primary,
+                    seekBarInactiveTrackColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    controlsBottomPadding = 16.dp
                 )
-            }
+            )
         }
     }
 }

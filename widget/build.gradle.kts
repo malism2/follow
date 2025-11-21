@@ -48,6 +48,7 @@ kotlin {
             implementation(libs.androidx.paging.common)
             implementation(libs.androidx.datastore)
             implementation(libs.androidx.datastore.preferences)
+            implementation(libs.kotlinx.datetime)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

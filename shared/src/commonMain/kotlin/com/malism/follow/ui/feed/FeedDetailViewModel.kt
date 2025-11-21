@@ -48,7 +48,13 @@ class FeedDetailViewModel(private val id: String)
     ): FeedDetailViewState {
         return when(change) {
             is FeedDetailState -> {
-                old.copy(isLoading = false, data = change.data, readText = change.data?.entries?.content, summary = change.summary)
+                old.copy(
+                    isLoading = false,
+                    data = change.data,
+                    readText = change.data?.entries?.content,
+                    summary = change.summary,
+                    mineType = change.data?.entries?.attachments?.firstOrNull()?.getType()
+                )
             }
             is ReadMoreState -> old.copy(isLoading = false, readText = change.data)
             is LoadingState -> old.copy(isLoading = true)

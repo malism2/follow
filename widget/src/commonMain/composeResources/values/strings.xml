@@ -2,4 +2,6 @@
     <string name="wt_loading">Page is loading</string>
     <string name="wt_loading_end">No more data</string>
     <string name="wt_loading_fail">Page loading failed</string>
+    <string name="wt_today">Today</string>
+    <string name="wt_yesterday">Yesterday</string>
 </resources>

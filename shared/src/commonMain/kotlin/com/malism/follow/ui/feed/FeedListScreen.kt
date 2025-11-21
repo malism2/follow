@@ -111,7 +111,7 @@ fun FeedListScreen(f: Router.FeedList) {
                 PageLoading(feeds.loadState.append)
             }
         }
-        Loading(loading) {  }
+        Loading(loading)
         EventListener(vm.singleEvent) { e ->
             when(e) {
                 is FailEvent -> {

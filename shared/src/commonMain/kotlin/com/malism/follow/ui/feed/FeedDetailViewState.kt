@@ -10,7 +10,7 @@ data class FeedDetailViewState(
     val data: Entries? = null,
     val summary: String? = null,
     val readText: String? = null,
-    val hasPlay: Boolean = false
+    val mineType: Int? = null
 ): ViewState
 
 class ReadMoreIntent: Intent

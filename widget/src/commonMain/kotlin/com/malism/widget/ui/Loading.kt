@@ -23,7 +23,7 @@ import com.malism.widget.resources.wt_loading_fail
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun Loading(show: Boolean, onDismiss: () -> Unit) {
+fun Loading(show: Boolean, onDismiss: () -> Unit = {}) {
     if (!show) return
     Dialog(
         onDismissRequest = onDismiss,
